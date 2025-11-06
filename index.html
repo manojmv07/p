@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GrowSmart - AI-Powered Crop Disease Diagnosis</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="AI-powered crop disease diagnosis with augmented reality. Instant detection, treatment recommendations, and prevention tips for farmers.">
+    <meta name="keywords" content="crop disease, AI agriculture, plant diagnosis, farming technology, AR detection">
+    <meta name="author" content="GrowSmart Team">
+    <meta name="theme-color" content="#10b981">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GrowSmart - AI Crop Disease Diagnosis">
+    <meta property="og:description" content="Diagnose crop diseases instantly with AI and AR technology">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/10b981/ffffff?text=GrowSmart">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="GrowSmart - AI Crop Disease Diagnosis">
+    <meta property="twitter:description" content="Diagnose crop diseases instantly with AI and AR technology">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GrowSmart">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/advanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+    </div>
+
+    <!-- Advanced Features Menu -->
+    <div class="floating-features-menu">
+        <button class="feature-menu-toggle" onclick="toggleFeaturesMenu()" title="Advanced Features">
+            <i class="fas fa-magic"></i>
+        </button>
+        <div class="feature-menu-items" id="featureMenuItems">
+            <button onclick="showWeatherPanel()" title="Weather & Alerts">
+                <i class="fas fa-cloud-sun"></i>
+                <span>Weather</span>
+            </button>
+            <button onclick="voiceAssistant.startListening()" title="Voice Commands">
+                <i class="fas fa-microphone"></i>
+                <span>Voice</span>
+            </button>
+            <button onclick="showAnalyticsDashboard()" title="Analytics Dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </button>
+            <button onclick="showDetectionModes()" title="Detection Modes">
+                <i class="fas fa-microscope"></i>
+                <span>Modes</span>
+            </button>
+            <button onclick="voiceAssistant.startTutorial()" title="Voice Tutorial">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Tutorial</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span data-i18n="appName">GrowSmart</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" data-i18n="navHome">Home</a>
+                <a href="#features" data-i18n="navFeatures">Features</a>
+                <a href="#howto" data-i18n="navHowTo">How It Works</a>
+                <a href="#diagnose" class="nav-cta" data-i18n="navDiagnose">Diagnose Now</a>
+            </div>
+            <button class="mobile-menu-toggle" title="Open menu" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="leaf-animation">
+                <div class="leaf"></div>
+                <div class="leaf"></div>
+                <div class="leaf"></div>
+                <div class="leaf"></div>
+                <div class="leaf"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="heroBadge">AI-Powered Agriculture</div>
+            <h1 class="hero-title">
+                <span data-i18n="heroTitle1">Diagnose Crop Diseases</span><br>
+                <span class="highlight" data-i18n="heroTitle2">Instantly with AR</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Point your camera at affected crops and get instant AI-powered diagnosis with visual AR overlays and treatment recommendations in your language.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="startDiagnosis()">
+                    <i class="fas fa-camera"></i>
+                    <span data-i18n="startDiagnosis">Start Diagnosis</span>
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="scrollToSection('features')">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-i18n="learnMore">Learn More</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label" data-i18n="statFarmers">Farmers Helped</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label" data-i18n="statAccuracy">Accuracy Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label" data-i18n="statDiseases">Diseases Detected</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="featuresTitle">Powerful Features for Modern Farming</h2>
+                <p class="section-subtitle" data-i18n="featuresSubtitle">Everything you need to protect your crops and maximize yield</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 data-i18n="feature1Title">AR Visual Detection</h3>
+                    <p data-i18n="feature1Desc">Real-time augmented reality overlays highlight affected areas on your crops with stunning visual accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-i18n="feature2Title">AI-Powered Diagnosis</h3>
+                    <p data-i18n="feature2Desc">Google Gemini AI analyzes images instantly to identify diseases with industry-leading accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 data-i18n="feature3Title">Multi-Language Support</h3>
+                    <p data-i18n="feature3Desc">Available in English and Kannada with more languages coming soon for accessible farming</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 data-i18n="feature4Title">Instant Results</h3>
+                    <p data-i18n="feature4Desc">Get diagnosis and treatment recommendations in seconds, not hours or days</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <h3 data-i18n="feature5Title">Treatment Plans</h3>
+                    <p data-i18n="feature5Desc">Receive detailed, actionable treatment recommendations tailored to your specific crop disease</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-i18n="feature6Title">Mobile Optimized</h3>
+                    <p data-i18n="feature6Desc">Works perfectly on any device - smartphone, tablet, or desktop with responsive design</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 data-i18n="feature7Title">Diagnosis History</h3>
+                    <p data-i18n="feature7Desc">Track all your previous diagnoses and monitor crop health over time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-download-alt"></i>
+                    </div>
+                    <h3 data-i18n="feature8Title">Offline Ready</h3>
+                    <p data-i18n="feature8Desc">Basic functionality works even without internet connection for remote farms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="howto" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="howTitle">How GrowSmart Works</h2>
+                <p class="section-subtitle" data-i18n="howSubtitle">Simple, fast, and effective in just 3 steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 data-i18n="step1Title">Capture Image</h3>
+                    <p data-i18n="step1Desc">Open the camera and point it at the affected crop leaf, fruit, or plant</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 data-i18n="step2Title">AI Analysis</h3>
+                    <p data-i18n="step2Desc">Our AI instantly analyzes the image and identifies disease symptoms with AR overlays</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 data-i18n="step3Title">Get Treatment</h3>
+                    <p data-i18n="step3Desc">Receive detailed diagnosis and practical treatment recommendations in your language</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 data-i18n="ctaTitle">Ready to Protect Your Crops?</h2>
+                <p data-i18n="ctaSubtitle">Join thousands of farmers using AI to improve their harvest</p>
+                <button class="btn btn-primary btn-large" onclick="startDiagnosis()">
+                    <i class="fas fa-rocket"></i>
+                    <span data-i18n="ctaButton">Start Free Diagnosis</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Camera/Diagnosis Modal -->
+    <div id="diagnosisModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDiagnosis()" title="Close" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="cameraView" class="camera-container">
+                <div class="camera-header">
+                    <h2 data-i18n="cameraTitle">Scan Your Crop</h2>
+                    <p data-i18n="cameraSubtitle">Point camera at affected leaf or plant</p>
+                </div>
+                
+                <div class="camera-wrapper">
+                    <video id="cameraFeed" autoplay></video>
+                    <canvas id="arOverlay"></canvas>
+                    <div class="camera-guide">
+                        <div class="guide-box"></div>
+                    </div>
+                    <div class="camera-controls">
+                        <input type="file" id="imageUpload" accept="image/*" capture="environment" style="display: none;">
+                        <button class="control-btn" onclick="document.getElementById('imageUpload').click()">
+                            <i class="fas fa-image"></i>
+                            <span data-i18n="uploadImage">Upload</span>
+                        </button>
+                        <button class="control-btn capture-btn" id="captureBtn">
+                            <i class="fas fa-camera"></i>
+                            <span data-i18n="capture">Capture</span>
+                        </button>
+                        <button class="control-btn" id="switchCamera">
+                            <i class="fas fa-sync-alt"></i>
+                            <span data-i18n="switchCam">Switch</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysisView" class="analysis-container" style="display: none;">
+                <div class="analysis-header">
+                    <h2 data-i18n="analysisTitle">Analysis Results</h2>
+                </div>
+                
+                <div class="analysis-content">
+                    <div class="captured-image-container">
+                        <img id="capturedImage" alt="Captured crop">
+                        <canvas id="resultOverlay"></canvas>
+                    </div>
+                    
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <p data-i18n="analyzing">Analyzing with AI...</p>
+                    </div>
+
+                    <div id="results" class="results-panel" style="display: none;">
+                        <div class="result-section">
+                            <h3><i class="fas fa-bug"></i> <span data-i18n="diagnosisLabel">Diagnosis</span></h3>
+                            <div id="diagnosisResult" class="result-card"></div>
+                        </div>
+
+                        <div class="result-section">
+                            <h3><i class="fas fa-heartbeat"></i> <span data-i18n="severityLabel">Severity Level</span></h3>
+                            <div id="severityResult" class="severity-bar"></div>
+                        </div>
+
+                        <div class="result-section">
+                            <h3><i class="fas fa-notes-medical"></i> <span data-i18n="treatmentLabel">Treatment Recommendations</span></h3>
+                            <div id="treatmentResult" class="result-card"></div>
+                        </div>
+
+                        <div class="result-section">
+                            <h3><i class="fas fa-shield-alt"></i> <span data-i18n="preventionLabel">Prevention Tips</span></h3>
+                            <div id="preventionResult" class="result-card"></div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-primary" onclick="saveToHistory()">
+                                <i class="fas fa-save"></i>
+                                <span data-i18n="saveResult">Save to History</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetDiagnosis()">
+                                <i class="fas fa-redo"></i>
+                                <span data-i18n="scanAgain">Scan Again</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="historyView" class="history-container" style="display: none;">
+                <div class="history-header">
+                    <h2 data-i18n="historyTitle">Diagnosis History</h2>
+                    <button class="btn btn-secondary" onclick="showCamera()">
+                        <i class="fas fa-arrow-left"></i>
+                        <span data-i18n="back">Back</span>
+                    </button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Button -->
+    <button class="floating-history-btn" onclick="showHistory()" title="View History">
+        <i class="fas fa-history"></i>
+    </button>
+
+    <!-- Weather Panel Modal -->
+    <div id="weatherPanel" class="modal">
+        <div class="modal-content weather-panel">
+            <button class="modal-close" onclick="closeWeatherPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="weather-header">
+                <h2><i class="fas fa-cloud-sun"></i> Weather & Disease Risk</h2>
+            </div>
+            <div id="weatherContent" class="weather-content">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Dashboard Modal -->
+    <div id="analyticsDashboard" class="modal">
+        <div class="modal-content analytics-panel">
+            <button class="modal-close" onclick="closeAnalyticsDashboard()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="analytics-header">
+                <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+                <button class="btn btn-secondary" onclick="exportAnalytics()">
+                    <i class="fas fa-download"></i> Export PDF
+                </button>
+            </div>
+            <div id="analyticsContent" class="analytics-content"></div>
+        </div>
+    </div>
+
+    <!-- Detection Modes Modal -->
+    <div id="detectionModesPanel" class="modal">
+        <div class="modal-content modes-panel">
+            <button class="modal-close" onclick="closeDetectionModes()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modes-header">
+                <h2><i class="fas fa-microscope"></i> Detection Modes</h2>
+                <p>Choose your analysis type</p>
+            </div>
+            <div class="modes-grid">
+                <div class="mode-card" onclick="selectMode('disease')">
+                    <div class="mode-icon"><i class="fas fa-virus"></i></div>
+                    <h3>Disease Detection</h3>
+                    <p>Identify crop diseases with AI-powered analysis</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('pest')">
+                    <div class="mode-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Pest Detection</h3>
+                    <p>Detect and identify harmful pests</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('soil')">
+                    <div class="mode-icon"><i class="fas fa-mountain"></i></div>
+                    <h3>Soil Health</h3>
+                    <p>Analyze soil condition and quality</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('growth')">
+                    <div class="mode-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Growth Tracking</h3>
+                    <p>Compare images to track plant growth</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>GrowSmart</span>
+                    </div>
+                    <p data-i18n="footerDesc">Empowering farmers with AI-powered crop disease diagnosis for a healthier harvest.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footerQuickLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="navHome">Home</a></li>
+                        <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+                        <li><a href="#howto" data-i18n="navHowTo">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footerSupport">Support</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="footerHelp">Help Center</a></li>
+                        <li><a href="#" data-i18n="footerContact">Contact Us</a></li>
+                        <li><a href="#" data-i18n="footerPrivacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GrowSmart. <span data-i18n="footerRights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/ai.js"></script>
+    
+    <!-- Advanced Feature Scripts -->
+    <script src="js/advanced-ai.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/analytics.js"></script>
+    
+    <!-- Main Script -->
+    <script src="js/main.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var v = document.getElementById('cameraFeed');
+        if (v) {
+            try {
+                // Set playsinline dynamically to avoid HTML validation/support warnings in Firefox
+                v.setAttribute('playsinline', '');
+                v.setAttribute('webkit-playsinline', '');
+            } catch (e) {
+                // ignore
+            }
+        }
+    });
+    </script>
+</body>
+</html>
